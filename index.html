@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Life — السياحة والعقارات في القاهرة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #f5f5f5;
+      color: #1a1a2e;
+      direction: rtl;
+    }
+
+    /* NAV */
+    nav {
+      background: #1b3a7a;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: #7ec8e3;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .nav-cta {
+      background: #f0a500;
+      color: #1a1a2e;
+      border: none;
+      padding: 0.48rem 1.2rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #e09400;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(160deg, #1b3a7a 0%, #2a5298 55%, #1e4bd8 100%);
+      padding: 3.5rem 2rem 5.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 50px;
+      background: #f5f5f5;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #c8e6ff;
+      font-size: 0.78rem;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+
+    .hero h1 span {
+      color: #7ec8e3;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    /* TABS */
+    .tabs-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 0.45rem 1.3rem;
+      border-radius: 24px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: #fff;
+      color: #2a5298;
+      border-color: #fff;
+    }
+
+    /* SEARCH BOX */
+    .search-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: 0 8px 32px rgba(27, 58, 122, 0.18);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 0.8rem;
+      align-items: end;
+    }
+
+    .search-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 0.35rem;
+    }
+
+    .search-field input,
+    .search-field select {
+      width: 100%;
+      border: 1.5px solid #dde3f0;
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      color: #1a1a2e;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    .search-field input:focus,
+    .search-field select:focus {
+      border-color: #2a5298;
+    }
+
+    .search-btn {
+      background: #f0a500;
+      color: #1a1a2e;
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1.8rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+      height: 42px;
+    }
+
+    .search-btn:hover {
+      background: #e09400;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* STATS */
+    .stats {
+      background: #fff;
+      border-radius: 12px;
+      margin: -1.5rem auto 2.5rem;
+      max-width: 780px;
+      position: relative;
+      z-index: 5;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 1.3rem 1rem;
+      border-left: 1px solid #eee;
+    }
+
+    .stat:last-child {
+      border-left: none;
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #2a5298;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #777;
+      margin-top: 0.3rem;
+    }
+
+    /* SECTION HEADER */
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.4rem;
+    }
+
+    .sec-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #1a1a2e;
+    }
+
+    .sec-title span {
+      color: #2a5298;
+    }
+
+    .sec-link {
+      font-size: 0.85rem;
+      color: #2a5298;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .sec-link:hover {
+      text-decoration: underline;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+      border: 1.5px solid #e8edf8;
+      transition: all 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .service-card:hover {
+      border-color: #2a5298;
+      box-shadow: 0 4px 18px rgba(42, 82, 152, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .service-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.3rem;
+    }
+
+    .service-desc {
+      font-size: 0.78rem;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    /* PROPERTY CARDS */
+    .props-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+
+    .prop-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e8edf8;
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .prop-card:hover {
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .prop-img {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+
+    .p1 {
+      background: linear-gradient(135deg, #e8f4fd, #c6e1f5);
+    }
+
+    .p2 {
+      background: linear-gradient(135deg, #e8f5ee, #c6e8d2);
+    }
+
+    .p3 {
+      background: linear-gradient(135deg, #fef3e2, #fddaa0);
+    }
+
+    .p4 {
+      background: linear-gradient(135deg, #f3e8fd, #dcc6f5);
+    }
+
+    .p5 {
+      background: linear-gradient(135deg, #fde8e8, #f5c6c6);
+    }
+
+    .p6 {
+      background: linear-gradient(135deg, #e8edfd, #c6d0f5);
+    }
+
+    .prop-badge {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.7rem;
+      background: #2a5298;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    .prop-badge.gold {
+      background: #f0a500;
+      color: #1a1a2e;
+    }
+
+    .prop-body {
+      padding: 1rem 1.1rem 1.2rem;
+    }
+
+    .prop-location {
+      font-size: 0.72rem;
+      color: #888;
+      margin-bottom: 0.3rem;
+    }
+
+    .prop-name {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.4rem;
+    }
+
+    .prop-meta {
+      display: flex;
+      gap: 0.8rem;
+      font-size: 0.75rem;
+      color: #999;
+      margin-bottom: 0.8rem;
+    }
+
+    .prop-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prop-price strong {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #2a5298;
+    }
+
+    .prop-price span {
+      font-size: 0.72rem;
+      color: #999;
+    }
+
+    .prop-btn {
+      background: #2a5298;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.38rem 0.9rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .prop-btn:hover {
+      background: #1b3a7a;
+    }
+
+    /* CARS */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .car-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.2rem;
+      border: 1.5px solid #e8edf8;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .car-card:hover {
+      border-color: #2a5298;
+      box-shadow: 0 4px 16px rgba(42, 82, 152, 0.1);
+    }
+
+    .car-img {
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      background: #f0f4fb;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+    }
+
+    .car-type {
+      font-size: 0.68rem;
+      color: #2a5298;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .car-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .car-features {
+      font-size: 0.73rem;
+      color: #999;
+      margin-bottom: 0.7rem;
+    }
+
+    .car-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .car-price strong {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #2a5298;
+    }
+
+    .car-price span {
+      font-size: 0.7rem;
+      color: #999;
+    }
+
+    /* HOW IT WORKS */
+    .how-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 1.6rem;
+      right: 12.5%;
+      left: 12.5%;
+      height: 2px;
+      background: repeating-linear-gradient(to left, #2a5298 0, #2a5298 8px, transparent 8px, transparent 16px);
+      opacity: 0.2;
+    }
+
+    .step {
+      text-align: center;
+      padding: 0 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 3.2rem;
+      height: 3.2rem;
+      background: #2a5298;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0 auto 0.9rem;
+      box-shadow: 0 4px 12px rgba(42, 82, 152, 0.25);
+    }
+
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-desc {
+      font-size: 0.77rem;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* CONTACT STRIP */
+    .contact-strip {
+      background: linear-gradient(135deg, #1b3a7a, #2a5298);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .contact-strip h2 {
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-strip p {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.88rem;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 5px;
+    }
+
+    .contact-btns {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .btn-wa:hover {
+      background: #1db954;
+    }
+
+    .btn-call {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-call:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* FORM */
+    .form-section {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #e8edf8;
+    }
+
+    .form-section h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 1.4rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #444;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1.5px solid #dde3f0;
+      border-radius: 8px;
+      padding: 0.62rem 0.9rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      color: #1a1a2e;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fafbff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #2a5298;
+      background: #fff;
+    }
+
+    .form-group textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      background: #2a5298;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 2.5rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .form-submit:hover {
+      background: #1b3a7a;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1b3a7a;
+      color: rgba(255, 255, 255, 0.75);
+      padding: 2.5rem 1.5rem 1.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .footer-brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-brand span {
+      color: #7ec8e3;
+    }
+
+    .footer-about {
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-col ul li a {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.2rem;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    /* SPACING HELPERS */
+    .section-wrap {
+      padding: 2rem 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .search-box {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .props-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps-grid::before {
+        display: none;
+      }
+
+      .contact-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stats {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .search-box {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .props-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .contact-btns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Magic <span>Life</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#properties">الشقق</a></li>
+      <li><a href="#cars">السيارات</a></li>
+      <li><a href="#how">كيف يعمل</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">احجز الآن</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">🇪🇬 القاهرة، مصر — خدمات سياحة وعقارات متميزة</div>
+    <h1>راحتك وإقامتك في القاهرة <span>أولويتنا</span></h1>
+    <p>شقق مفروشة، سيارات خاصة، وتوصيلات مطار — كل ما تحتاجه في مكان واحد</p>
+
+    <div class="tabs-wrap">
+      <button class="tab-btn active" onclick="setTab(this,'props')">🏠 الشقق والعقارات</button>
+      <button class="tab-btn" onclick="setTab(this,'cars')">🚗 حجز سيارة</button>
+      <button class="tab-btn" onclick="setTab(this,'airport')">✈️ توصيل المطار</button>
+      <button class="tab-btn" onclick="setTab(this,'hotels')">🏨 الفنادق</button>
+    </div>
+
+    <div class="search-box" id="search-props">
+      <div class="search-field">
+        <label>الموقع أو المنطقة</label>
+        <input type="text" placeholder="مثال: الزمالك، المعادي، مدينة نصر…" />
+      </div>
+      <div class="search-field">
+        <label>تاريخ الوصول</label>
+        <input type="date" />
+      </div>
+      <div class="search-field">
+        <label>نوع الإقامة</label>
+        <select>
+          <option>اختر النوع</option>
+          <option>استوديو</option>
+          <option>شقة غرفة واحدة</option>
+          <option>شقة غرفتان</option>
+          <option>شقة 3 غرف</option>
+          <option>فيلا</option>
+        </select>
+      </div>
+      <button class="search-btn">🔍 ابحث</button>
+    </div>
+
+    <div class="search-box" id="search-cars" style="display:none;">
+      <div class="search-field">
+        <label>نوع السيارة</label>
+        <select>
+          <option>اختر نوع السيارة</option>
+          <option>سيدان</option>
+          <option>SUV</option>
+          <option>ميني فان</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>تاريخ الاستلام</label>
+        <input type="date" />
+      </div>
+      <div class="search-field">
+        <label>مع سائق أم بدون؟</label>
+        <select>
+          <option>مع سائق</option>
+          <option>بدون سائق</option>
+        </select>
+      </div>
+      <button class="search-btn">🔍 ابحث</button>
+    </div>
+
+    <div class="search-box" id="search-airport" style="display:none;">
+      <div class="search-field">
+        <label>من المطار إلى</label>
+        <input type="text" placeholder="العنوان أو الفندق أو المنطقة" />
+      </div>
+      <div class="search-field">
+        <label>تاريخ الوصول</label>
+        <input type="date" />
+      </div>
+      <div class="search-field">
+        <label>عدد الركاب</label>
+        <select>
+          <option>1-3 أشخاص</option>
+          <option>4-6 أشخاص</option>
+          <option>7+ أشخاص</option>
+        </select>
+      </div>
+      <button class="search-btn">🔍 ابحث</button>
+    </div>
+
+    <div class="search-box" id="search-hotels" style="display:none;">
+      <div class="search-field">
+        <label>المنطقة</label>
+        <input type="text" placeholder="مثال: وسط القاهرة، الجيزة…" />
+      </div>
+      <div class="search-field">
+        <label>تاريخ الوصول</label>
+        <input type="date" />
+      </div>
+      <div class="search-field">
+        <label>التصنيف</label>
+        <select>
+          <option>جميع التصنيفات</option>
+          <option>3 نجوم</option>
+          <option>4 نجوم</option>
+          <option>5 نجوم</option>
+        </select>
+      </div>
+      <button class="search-btn">🔍 ابحث</button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="container">
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">+200</div>
+        <div class="stat-label">شقة ووحدة سكنية</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">+50</div>
+        <div class="stat-label">سيارة في الأسطول</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">توصيل المطار</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">رضا العملاء</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">+6</div>
+        <div class="stat-label">سنوات خبرة</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section-wrap" id="how">
+    <div class="how-box">
+      <div style="text-align:center; margin-bottom: 0.3rem;">
+        <div class="sec-title">كيف <span>يعمل؟</span></div>
+        <p style="color:#888; font-size:0.88rem; margin-top:0.3rem;">أربع خطوات بسيطة للحجز</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-title">تصفح الخيارات</div>
+          <div class="step-desc">استكشف الشقق والسيارات والفنادق مع الصور والأسعار التفصيلية</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-title">اختر ما يناسبك</div>
+          <div class="step-desc">حدد الوحدة أو السيارة أو الخدمة التي تتناسب مع احتياجك وميزانيتك</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-title">راجع التفاصيل</div>
+          <div class="step-desc">اطلع على جميع التفاصيل والمرافق والصور قبل الحجز — بدون مفاجآت</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-title">تواصل معنا</div>
+          <div class="step-desc">عبر الهاتف أو واتساب أو نموذج الاستفسار وفريقنا يتولى الباقي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- SERVICES -->
+  <div class="container section-wrap" id="services">
+    <div class="sec-header">
+      <div class="sec-title">خدماتنا <span>المميزة</span></div>
+    </div>
+    <div class="services-grid">
+      <a class="service-card" href="#properties">
+        <div class="service-icon">🏠</div>
+        <div class="service-name">الشقق والعقارات</div>
+        <div class="service-desc">شقق مفروشة بالكامل للإيجار قصير وطويل الأمد في أرقى مناطق القاهرة</div>
+      </a>
+      <a class="service-card" href="#cars">
+        <div class="service-icon">✈️</div>
+        <div class="service-name">توصيل المطار</div>
+        <div class="service-desc">استقبال وتوصيل على مدار 24 ساعة من وإلى مطار القاهرة الدولي</div>
+      </a>
+      <a class="service-card" href="#cars">
+        <div class="service-icon">🚗</div>
+        <div class="service-name">تأجير السيارات</div>
+        <div class="service-desc">أسطول حديث للإيجار اليومي والأسبوعي والشهري مع سائق أو بدون</div>
+      </a>
+      <a class="service-card" href="#contact">
+        <div class="service-icon">🏨</div>
+        <div class="service-name">الفنادق الشريكة</div>
+        <div class="service-desc">توصيات لأفضل الفنادق في القاهرة تناسب كل ميزانية واحتياج</div>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- PROPERTIES -->
+  <div class="container section-wrap" id="properties">
+    <div class="sec-header">
+      <div class="sec-title">شقق <span>مميزة</span> للإيجار</div>
+      <a class="sec-link" href="#contact">عرض الكل ←</a>
+    </div>
+    <div class="props-grid">
+      <div class="prop-card">
+        <div class="prop-img p1">🌊<span class="prop-badge gold">مميز</span></div>
+        <div class="prop-body">
+          <div class="prop-location">📍 الزمالك، القاهرة</div>
+          <div class="prop-name">استوديو فاخر بإطلالة على النيل</div>
+          <div class="prop-meta"><span>🛏 1 غرفة</span><span>🚿 1 حمام</span><span>📐 65 م²</span></div>
+          <div class="prop-footer">
+            <div class="prop-price"><strong>$80</strong> <span>/ ليلة</span></div>
+            <button class="prop-btn">تفاصيل</button>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-img p2">🌿<span class="prop-badge">طويل الأمد</span></div>
+        <div class="prop-body">
+          <div class="prop-location">📍 المعادي، القاهرة</div>
+          <div class="prop-name">شقة بغرفتين مع حديقة</div>
+          <div class="prop-meta"><span>🛏 2 غرفة</span><span>🚿 2 حمام</span><span>📐 110 م²</span></div>
+          <div class="prop-footer">
+            <div class="prop-price"><strong>$900</strong> <span>/ شهر</span></div>
+            <button class="prop-btn">تفاصيل</button>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-img p3">✨<span class="prop-badge gold">بريميوم</span></div>
+        <div class="prop-body">
+          <div class="prop-location">📍 القاهرة الجديدة، التجمع الخامس</div>
+          <div class="prop-name">فيلا تنفيذية 3 غرف في كمبوند</div>
+          <div class="prop-meta"><span>🛏 3 غرفة</span><span>🚿 3 حمام</span><span>📐 220 م²</span></div>
+          <div class="prop-footer">
+            <div class="prop-price"><strong>$1,800</strong> <span>/ شهر</span></div>
+            <button class="prop-btn">تفاصيل</button>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-img p4">🏙️<span class="prop-badge">قصير الأمد</span></div>
+        <div class="prop-body">
+          <div class="prop-location">📍 وسط البلد، القاهرة</div>
+          <div class="prop-name">شقة مفروشة في قلب القاهرة</div>
+          <div class="prop-meta"><span>🛏 2 غرفة</span><span>🚿 1 حمام</span><span>📐 90 م²</span></div>
+          <div class="prop-footer">
+            <div class="prop-price"><strong>$65</strong> <span>/ ليلة</span></div>
+            <button class="prop-btn">تفاصيل</button>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-img p5">🌅<span class="prop-badge">طويل الأمد</span></div>
+        <div class="prop-body">
+          <div class="prop-location">📍 مدينة نصر، القاهرة</div>
+          <div class="prop-name">شقة هادئة بتشطيب عالي</div>
+          <div class="prop-meta"><span>🛏 3 غرفة</span><span>🚿 2 حمام</span><span>📐 160 م²</span></div>
+          <div class="prop-footer">
+            <div class="prop-price"><strong>$700</strong> <span>/ شهر</span></div>
+            <button class="prop-btn">تفاصيل</button>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card">
+        <div class="prop-img p6">🏡<span class="prop-badge gold">مميز</span></div>
+        <div class="prop-body">
+          <div class="prop-location">📍 الشيخ زايد، 6 أكتوبر</div>
+          <div class="prop-name">استوديو حديث بكمبوند مميز</div>
+          <div class="prop-meta"><span>🛏 1 غرفة</span><span>🚿 1 حمام</span><span>📐 55 م²</span></div>
+          <div class="prop-footer">
+            <div class="prop-price"><strong>$500</strong> <span>/ شهر</span></div>
+            <button class="prop-btn">تفاصيل</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARS -->
+  <div class="container section-wrap" id="cars">
+    <div class="sec-header">
+      <div class="sec-title">أسطولنا من <span>السيارات</span></div>
+      <a class="sec-link" href="#contact">عرض الكل ←</a>
+    </div>
+    <div class="cars-grid">
+      <div class="car-card">
+        <div class="car-img">🚗</div>
+        <div class="car-type">سيدان</div>
+        <div class="car-name">سيارة اقتصادية</div>
+        <div class="car-features">مكيف · 4 ركاب · مريحة</div>
+        <div class="car-footer">
+          <div class="car-price"><strong>$35</strong><span> / يوم</span></div>
+          <button class="prop-btn">احجز</button>
+        </div>
+      </div>
+      <div class="car-card">
+        <div class="car-img">🚙</div>
+        <div class="car-type">SUV</div>
+        <div class="car-name">سيارة رباعية فاخرة</div>
+        <div class="car-features">مكيف · 7 ركاب · فاخرة</div>
+        <div class="car-footer">
+          <div class="car-price"><strong>$65</strong><span> / يوم</span></div>
+          <button class="prop-btn">احجز</button>
+        </div>
+      </div>
+      <div class="car-card">
+        <div class="car-img">🚐</div>
+        <div class="car-type">ميني فان</div>
+        <div class="car-name">ميني باص للمجموعات</div>
+        <div class="car-features">مكيف · 14 راكب · رحلات</div>
+        <div class="car-footer">
+          <div class="car-price"><strong>$90</strong><span> / يوم</span></div>
+          <button class="prop-btn">احجز</button>
+        </div>
+      </div>
+      <div class="car-card">
+        <div class="car-img">✈️</div>
+        <div class="car-type">مطار</div>
+        <div class="car-name">توصيل المطار</div>
+        <div class="car-features">24/7 · استقبال · جميع الرحلات</div>
+        <div class="car-footer">
+          <div class="car-price"><strong>$25</strong><span> / رحلة</span></div>
+          <button class="prop-btn">احجز</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+
+
+  <!-- CONTACT STRIP -->
+  <div class="container" id="contact">
+    <div class="contact-strip">
+      <div>
+        <h2>تواصل معنا الآن 👋</h2>
+        <p>فريقنا جاهز للرد على استفساراتك وتأكيد حجزك بسرعة واحترافية</p>
+        <div class="badge-row">
+          <span class="badge">📞 +20 100 000 0000</span>
+          <span class="badge">📍 القاهرة، مصر</span>
+          <span class="badge">⏱ رد خلال دقائق</span>
+        </div>
+      </div>
+      <div class="contact-btns">
+        <button class="btn-wa">💬 واتساب</button>
+        <button class="btn-call">📞 اتصل بنا</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="container">
+    <div class="form-section">
+      <h2>📋 نموذج الاستفسار</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>الاسم الأول</label>
+          <input type="text" placeholder="أحمد" />
+        </div>
+        <div class="form-group">
+          <label>الاسم الأخير</label>
+          <input type="text" placeholder="محمد" />
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" placeholder="example@email.com" />
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف / واتساب</label>
+          <input type="tel" placeholder="+20 ..." />
+        </div>
+        <div class="form-group">
+          <label>الخدمة المطلوبة</label>
+          <select>
+            <option>اختر الخدمة</option>
+            <option>إيجار شقة</option>
+            <option>توصيل المطار</option>
+            <option>تأجير سيارة</option>
+            <option>فنادق</option>
+            <option>خدمات متعددة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>تاريخ الوصول</label>
+          <input type="date" />
+        </div>
+        <div class="form-group full">
+          <label>ملاحظات إضافية</label>
+          <textarea placeholder="أخبرنا بتفاصيل احتياجك أو أي استفسار…"></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="alert('شكراً! سيتواصل معك فريقنا قريباً.')">إرسال الاستفسار ✉️</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Magic <span>Life</span></div>
+        <p class="footer-about">شركة سياحة وسفر متخصصة في القاهرة، مصر. نقدم خدمات تأجير العقارات المفروشة، النقل الخاص،
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>خدماتنا</h4>
+        <ul>
+          <li><a href="#properties">الشقق والعقارات</a></li>
+          <li><a href="#cars">توصيل المطار</a></li>
+          <li><a href="#cars">تأجير السيارات</a></li>
+          <li><a href="#contact">الفنادق </a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>مناطق الخدمة</h4>
+        <ul>
+          <li><a href="#">الزمالك</a></li>
+          <li><a href="#">المعادي</a></li>
+          <li><a href="#">القاهرة الجديدة</a></li>
+          <li><a href="#">مدينة نصر</a></li>
+          <li><a href="#">الشيخ زايد</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a href="#">📞 +20 100 000 0000</a></li>
+          <li><a href="#">💬 واتساب</a></li>
+          <li><a href="#">✉️ info@magicLife.com</a></li>
+          <li><a href="#">📍 القاهرة، مصر</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Magic Life — جميع الحقوق محفوظة · القاهرة، مصر</div>
+  </footer>
+
+  <script>
+    function setTab(btn, type) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['props', 'cars', 'airport', 'hotels'].forEach(id => {
+        document.getElementById('search-' + id).style.display = 'none';
+      });
+      document.getElementById('search-' + type).style.display = 'grid';
+    }
+  </script>
+
+</body>
+
+</html>
